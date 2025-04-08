@@ -47,7 +47,7 @@ const categoiresMenu = [
   },
   {
     name: "Car Phone Holder",
-    href: "/products/skincare",
+    href: "/categories/car-phone-holder",
   },
   {
     name: "Tempered Glass",

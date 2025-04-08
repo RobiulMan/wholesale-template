@@ -11,7 +11,7 @@ const getBaseUrl = () => {
 
 export const siteConfig = {
   name: "Excellusense",
-  description: "Excellusense Wholesale Trading Supplies . is a leading provider of big brand toiletry and household products to wholesalers and retailers in the US, CA, UK and Europe.",
+  description: "Excellusense Wholesale Trading Supplies . is a leading provider of mobile and electronic accessories products to wholesalers and retailers in the US, CA, UK and Europe.",
   url: getBaseUrl(),
   ogImage: `${getBaseUrl()}/images/excellusense-og-image.jpg`, // Relative to domain
 };
@@ -26,7 +26,7 @@ export const baseMetadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "wholesale", "toiletry products", "household products", "bulk order", 
+    "wholesale", "mobile products", "accessories products", "bulk order", " mobile  accessories", "electronic accessories", "wholesale trading supplies", "wholesale mobile products", "wholesale accessories products", "wholesale electronic accessories", "bulk order mobile products", "bulk order accessories products", "bulk order electronic accessories", "wholesalers in US", "wholesalers in CA", "wholesalers in UK", "wholesalers in Europe",
     "wholesalers", "retailers", "trading supplies", "Excellusense"
   ],
   authors: [{ name: "Excellusense LLC." }],

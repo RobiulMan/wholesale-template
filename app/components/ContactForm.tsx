@@ -47,7 +47,7 @@ export default function ContactForm() {
           hours and help with any questions you might have about our services.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 ">
+        <div className="grid grid-cols-1 md:grid-cols-1 gap-8 ">
           <div className="md:col-span-2">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2 ">
@@ -117,7 +117,8 @@ export default function ContactForm() {
             </form>
           </div>
 
-          <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* First row: Phone and Email side by side */}
             <Card className="bg-emerald-100 hover:bg-emerald-200">
               <CardContent className="pt-6">
                 <div className="flex items-start space-x-4">
@@ -129,10 +130,10 @@ export default function ContactForm() {
                       Call us
                     </h3>
                     <Link
-                      href="tel:+14005006000"
+                      href="tel:+13162086583"
                       className="text-gray-600 hover:underline"
                     >
-                      +1 400 500 600
+                      +1 (316) 208-6583
                     </Link>
                   </div>
                 </div>
@@ -150,33 +151,34 @@ export default function ContactForm() {
                       Write an email
                     </h3>
                     <Link
-                      href="mailto:hello@example.com"
                       className="text-gray-600 hover:underline"
+                      href="mailto:excellusense@gmail.com"
                     >
-                      hello@example.com
+                      excellusense@gmail.com
                     </Link>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-emerald-100 hover:bg-emerald-200">
-              <CardContent className="pt-6  ">
+            {/* Second row: Address card takes full width */}
+            <Card className="bg-emerald-100 hover:bg-emerald-200 md:col-span-2">
+              <CardContent className="pt-6">
                 <div className="flex items-start space-x-4">
                   <div className="bg-gray-100 p-2 dark:bg-gray-800 rounded-full">
                     <MapPin className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <h3 className="font-medium mb-1 dark:text-gray-800">
                       Visit our office
                     </h3>
                     <address className="not-italic text-gray-600">
                       <Link
-                        href="https://maps.google.com/?q=192+Griffin+Street,+Gilbert,+AZ+32521"
+                        href="https://www.google.com/maps/place/331+Quail+Dr+N,+Phoenixville,+PA+19460,+USA/@40.1491907,-75.5000029,17z/data=!4m15!1m8!3m7!1s0x89c691b9477b1ebb:0x1abead6296216a43!2s331+Quail+Dr+N,+Phoenixville,+PA+19460,+USA!3b1!8m2!3d40.1491907!4d-75.5000029!16s%2Fg%2F11fx0pr604!3m5!1s0x89c691b9477b1ebb:0x1abead6296216a43!8m2!3d40.1491907!4d-75.5000029!16s%2Fg%2F11fx0pr604?entry=ttu&g_ep=EgoyMDI1MDQwNi4wIKXMDSoASAFQAw%3D%3D"
                         target="_blank"
                         className="hover:underline"
                       >
-                        192 Griffin Street, Gilbert, AZ 32521
+                        331 Quail Dr N Phoenixville, PA 19460
                       </Link>
                     </address>
                   </div>

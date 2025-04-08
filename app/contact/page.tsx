@@ -14,33 +14,36 @@ export default function Contact() {
         data={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          "inLanguage": "en-US",
-          "isPartOf": {
+          inLanguage: "en-US",
+          isPartOf: {
             "@type": "WebSite",
-            "name": "Excellusense Wholesale Trading Supplies Ltd.",
-            "url": "https://excellusense.com"
+            name: "Excellusense Wholesale Trading Supplies Ltd.",
+            url: "https://excellusense.com",
           },
-          "about": {
+          about: {
             "@type": "Organization",
-            "name": "Excellusense Wholesale Trading Supplies Ltd.",
-            "url": "https://excellusense.com",
-            "logo": "https://excellusense.com/logo.png",
-            "description": "Leading provider of big brand toiletry and household products to wholesalers and retailers"
+            name: "Excellusense Wholesale Trading Supplies Ltd.",
+            url: "https://excellusense.com",
+            logo: "https://excellusense.com/logo.png",
+            description:
+              "Leading provider of big brand toiletry and household products to wholesalers and retailers",
           },
-          "mainEntity": {
+          mainEntity: {
             "@type": "ContactPoint",
-            "telephone": "+44-XXX-XXXX-XXX",
-            "email": "contact@excellusense.com",
-            "contactType": "customer service",
-            "areaServed": ["US", "CA", "UK", "Europe"],
-            "availableLanguage": ["English"]
+            telephone: "+1 (316) 208-6583",
+            email: "excellusense@gmail.com",
+            contactType: "customer service",
+            areaServed: ["US", "CA", "UK", "Europe"],
+            availableLanguage: ["English"],
           },
-          "address": {
+          address: {
             "@type": "PostalAddress",
-            "streetAddress": "Watford based warehousing unit",
-            "addressLocality": "Watford",
-            "addressCountry": "UK"
-          }
+            streetAddress: "331 Quail Dr N Phoenixville",
+            addressLocality: "Phoenixville",
+            addressRegion: "PA",
+            addressCountry: "US",
+            postalCode: "19460",
+          },
         }}
       />
 

@@ -17,16 +17,16 @@ export default function Contact() {
           inLanguage: "en-US",
           isPartOf: {
             "@type": "WebSite",
-            name: "Excellusense Wholesale Trading Supplies Ltd.",
+            name: "Excellusense Wholesale Trading Supplies.",
             url: "https://excellusense.com",
           },
           about: {
             "@type": "Organization",
-            name: "Excellusense Wholesale Trading Supplies Ltd.",
+            name: "Excellusense Wholesale Trading Supplies.",
             url: "https://excellusense.com",
             logo: "https://excellusense.com/logo.png",
             description:
-              "Leading provider of big brand toiletry and household products to wholesalers and retailers",
+              "Excellusense Wholesale Trading Supplies . is a leading provider of mobile and electronic accessories products to wholesalers and retailers in the US, CA, UK and Europe.",
           },
           mainEntity: {
             "@type": "ContactPoint",

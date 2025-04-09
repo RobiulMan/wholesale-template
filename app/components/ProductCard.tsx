@@ -1,6 +1,4 @@
-"use client";
 
-import React from "react";
 import Image from "next/image";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,7 +10,7 @@ import { Product } from "@/types/typeProduct";
 import Link from "next/link";
 
 const ProductCard = ({ product }: { product: Product }) => {
-  console.log(product);
+
   return (
     <Card className="group w-64 overflow-hidden shadow-md rounded-3xl dark:bg-slate-700 dark:border-none border-gray-200 py-0 ">
       <Link href={`/products/${product?.slug}`}>

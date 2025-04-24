@@ -1,5 +1,4 @@
 version: "3"
-
 services:
   frontend:
     container_name: sufiashop-frontend
@@ -7,12 +6,23 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        - NEXT_PUBLIC_STRAPI_API_URL=http://localhost:1337
+        - NEXT_PUBLIC_STRAPI_API_URL=${NEXT_PUBLIC_STRAPI_API_URL}
+        - NEXT_PUBLIC_STRAPI_API_TOKEN=${NEXT_PUBLIC_STRAPI_API_TOKEN}
     restart: unless-stopped
     environment:
-      - NEXT_PUBLIC_STRAPI_API_URL={{ NEXT_PUBLIC_STRAPI_API_URL }}
-      - NEXT_PUBLIC_STRAPI_API_TOKEN={{ NEXT_PUBLIC_STRAPI_API_TOKEN }}
+      - NEXT_PUBLIC_STRAPI_API_URL=${NEXT_PUBLIC_STRAPI_API_URL}
+      - NEXT_PUBLIC_STRAPI_API_TOKEN=${NEXT_PUBLIC_STRAPI_API_TOKEN}
+    env_file:
+      - .env
     ports:
       - "3000:3000"
     networks:
       - strapi
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+
+networks:
+  strapi:
+    external: true
+    name: Strapi

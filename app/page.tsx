@@ -8,17 +8,18 @@ import { Product } from "@/types/typeProduct";
 import AboutSection from "./components/About";
 import HeadLabel from "./components/HeadLebel";
 import ServiceLabel from "./components/ServiceLabel";
-import { baseMetadata } from '@/lib/metadata';
+import { baseMetadata } from "@/lib/metadata";
 
 export const metadata = baseMetadata;
 
 export default async function Home() {
-  const {data} = await fetchDataFromStrapi(
+  const { data } = await fetchDataFromStrapi(
     "/api/products?populate=*",
     undefined,
     false,
-    { next: { tags: ["products"], revalidate:3600 } },
+    { next: { tags: ["products"], revalidate: 3600 } },
   );
+  console.log("data on page =>", data);
 
   return (
     <>

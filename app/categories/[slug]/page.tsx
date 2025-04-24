@@ -11,7 +11,7 @@ import { Product } from "@/types/typeProduct";
 
 export async function generateStaticParams() {
   // Fetch categories instead of products
-  const {data} = await fetchDataFromStrapi(
+  const { data } = await fetchDataFromStrapi(
     "/api/categories?fields[0]=slug",
     undefined,
     false,
@@ -27,7 +27,7 @@ export default async function SingleCategory({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const {data} = await fetchDataFromStrapi(
+  const { data } = await fetchDataFromStrapi(
     "/api/products?populate=*",
     undefined,
     false,
@@ -45,6 +45,7 @@ export default async function SingleCategory({
       product.categories.filter((category) => category.slug === slug).length >
         0,
   );
+
   const breadcrumbsText = slug
     .split("-")
     .map((word: any) => word.charAt(0).toUpperCase() + word.slice(1))

@@ -6,8 +6,11 @@ export const fetchDataFromStrapi = async (
   url: string,
   idOrSlug?: string,
   isSlug = false,
-  options: { cache?: RequestCache; next?: { tags?: string[]; revalidate?: number } } = {},
-): Promise<{ data: ValidatedProduct[], meta?: any }> => {
+  options: {
+    cache?: RequestCache;
+    next?: { tags?: string[]; revalidate?: number };
+  } = {},
+): Promise<{ data: ValidatedProduct[]; meta?: any }> => {
   const fetchOption = {
     method: "GET",
     headers: {
@@ -16,15 +19,19 @@ export const fetchDataFromStrapi = async (
     next: {
       // Define default tags based on URL pattern
       tags: options.next?.tags || [
-        url.includes('/products') ? 'products' : 
-        url.includes('/categories') ? 'categories' : 'content'
+        url.includes("/products")
+          ? "products"
+          : url.includes("/categories")
+            ? "categories"
+            : "content",
       ],
       // Optional time-based revalidation as fallback
       ...(options.next?.revalidate && { revalidate: options.next.revalidate }),
     },
     ...options,
   };
-  
+
+  console.log("testing url =>", STRAPI_API_URL);
   let apiUrl = `${STRAPI_API_URL}${url}`;
 
   if (idOrSlug) {
@@ -52,44 +59,47 @@ export const fetchDataFromStrapi = async (
       console.error("Unexpected API response format:", responseData);
       return { data: [] };
     }
-    
+
     // Parse the array of products
-    const products = Array.isArray(responseData.data) ? responseData.data : [responseData.data];
+    const products = Array.isArray(responseData.data)
+      ? responseData.data
+      : [responseData.data];
 
     // Return both data and meta
-    return { 
+    return {
       data: products,
-      meta: responseData.meta
+      meta: responseData.meta,
     };
-
   } catch (error) {
     console.error("API or validation error:", error);
     return { data: [] };
   }
 };
 
-
 export const fetchPaginatedProducts = async (
   pageNumber: number = 1,
   pageSize: number = 10,
   filters?: Record<string, any>,
-  options: { cache?: RequestCache; next?: { tags?: string[]; revalidate?: number } } = {}
+  options: {
+    cache?: RequestCache;
+    next?: { tags?: string[]; revalidate?: number };
+  } = {},
 ) => {
   // Build query string with pagination
   let query = `?populate=*&pagination[page]=${pageNumber}&pagination[pageSize]=${pageSize}`;
-  
+
   // Add any filters
   if (filters) {
     for (const [key, value] of Object.entries(filters)) {
       query += `&filters[${key}]=${encodeURIComponent(value)}`;
     }
   }
-  
+
   return fetchDataFromStrapi(
     `/api/products${query}`,
     undefined,
     false,
-    options
+    options,
   );
 };
 
@@ -106,10 +116,9 @@ export const fetchCategories = async (
   };
 
   const encodedSlug = encodeURIComponent(slug);
-  
+
   // Correct URL to filter products by category slug
   let apiUrl = `${STRAPI_API_URL}/api/products?filters[categories][slug][$eq]=${encodedSlug}&populate=*`;
-
 
   try {
     const response = await fetch(apiUrl, fetchOption);
@@ -120,14 +129,13 @@ export const fetchCategories = async (
     }
 
     const data = await response.json();
-    
 
     // Check the shape of the response data
     if (!data || !data.data) {
       console.error("Unexpected API response format:", data);
       return [];
     }
-    
+
     // Return the array of categories
     return data.data;
   } catch (error) {
@@ -139,7 +147,6 @@ export const fetchCategories = async (
 // 3. Add a utility function to get valid category slugs
 export const getAllCategorySlugs = async (
   options: { cache?: RequestCache; next?: { tags?: string[] } } = {},
-
 ) => {
   const fetchOption = {
     method: "GET",
@@ -148,20 +155,20 @@ export const getAllCategorySlugs = async (
     },
     ...options,
   };
-  
+
   try {
-    const response = await fetch(`${STRAPI_API_URL}/api/categories?populate=*`, fetchOption);
+    const response = await fetch(
+      `${STRAPI_API_URL}/api/categories?populate=*`,
+      fetchOption,
+    );
     const data = await response.json();
-    
- 
+
     if (!response.ok || !data.data) {
       return [];
     }
 
-    return data.data
+    return data.data;
   } catch (error) {
     return [];
   }
 };
-
-

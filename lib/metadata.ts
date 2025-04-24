@@ -1,22 +1,21 @@
 import { Metadata } from "next";
 
-
 // Dynamic URL based on environment
 const getBaseUrl = () => {
- 
-  return process.env.NODE_ENV === 'development' 
-    ? 'http://localhost:3000' 
-    : process.env.NEXT_PUBLIC_SITE_URL || 'https://excellusense.com';
+  return process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : process.env.NEXT_PUBLIC_SITE_URL || "https://excellusense.com";
 };
 
 export const siteConfig = {
   name: "Excellusense",
-  description: "Excellusense Wholesale Trading Supplies . is a leading provider of mobile and electronic accessories products to wholesalers and retailers in the US, CA, UK and Europe.",
+  description:
+    "Excellusense Wholesale Trading Supplies . is a leading provider of mobile and electronic accessories products to wholesalers and retailers in the US, CA, UK and Europe.",
   url: getBaseUrl(),
   ogImage: `${getBaseUrl()}/images/excellusense-og-image.jpg`, // Relative to domain
 };
 
-console.log(getBaseUrl())
+console.log(getBaseUrl());
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -26,8 +25,27 @@ export const baseMetadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "wholesale", "mobile products", "accessories products", "bulk order", " mobile  accessories", "electronic accessories", "wholesale trading supplies", "wholesale mobile products", "wholesale accessories products", "wholesale electronic accessories", "bulk order mobile products", "bulk order accessories products", "bulk order electronic accessories", "wholesalers in US", "wholesalers in CA", "wholesalers in UK", "wholesalers in Europe",
-    "wholesalers", "retailers", "trading supplies", "Excellusense"
+    "wholesale",
+    "mobile products",
+    "accessories products",
+    "bulk order",
+    " mobile  accessories",
+    "electronic accessories",
+    "wholesale trading supplies",
+    "wholesale mobile products",
+    "wholesale accessories products",
+    "wholesale electronic accessories",
+    "bulk order mobile products",
+    "bulk order accessories products",
+    "bulk order electronic accessories",
+    "wholesalers in US",
+    "wholesalers in CA",
+    "wholesalers in UK",
+    "wholesalers in Europe",
+    "wholesalers",
+    "retailers",
+    "trading supplies",
+    "Excellusense",
   ],
   authors: [{ name: "Excellusense LLC." }],
   creator: "Excellusense LLC.",

@@ -10,19 +10,20 @@ import SiglePageHeroSection from "../components/SiglePageHeroSection";
 import Pagination from "../components/Pagination";
 import HeadLabel from "../components/HeadLebel";
 
-
-
-export default async function Categories({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
-
-
+export default async function Categories({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const resolvedSearchParams = await searchParams;
   const currentPage = Number(resolvedSearchParams?.page) || 1;
   const pageSize = 15;
-  
+
   const { data, meta } = await fetchPaginatedProducts(currentPage, pageSize);
-  
+
   const pagination = meta?.pagination;
 
+  console.log("categories data =>", data);
   return (
     <>
       <HeadLabel />
@@ -45,7 +46,11 @@ export default async function Categories({ searchParams }: { searchParams: Promi
             ))}
           </div>
         </div>
-        <Pagination currentPage={pagination?.page ||  1} totalPages={pagination?.pageCount || 1} baseUrl="/categories" />
+        <Pagination
+          currentPage={pagination?.page || 1}
+          totalPages={pagination?.pageCount || 1}
+          baseUrl="/categories"
+        />
       </div>
       <FooterSection />
     </>

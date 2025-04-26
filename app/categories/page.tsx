@@ -10,6 +10,21 @@ import SiglePageHeroSection from "../components/SiglePageHeroSection";
 import Pagination from "../components/Pagination";
 import HeadLabel from "../components/HeadLebel";
 
+export const metadata = {
+  title: "Categories",
+  description: "Categories page",
+};
+
+export async function generateStaticParams() {
+  const { meta } = await fetchPaginatedProducts(1, 15);
+  const totalPages = meta?.pagination?.pageCount || 1;
+
+  const params = [];
+  for (let page = 1; page <= totalPages; page++) {
+    params.push({ page: page.toString() });
+  }
+  return params;
+}
 export default async function Categories({
   searchParams,
 }: {
@@ -23,7 +38,7 @@ export default async function Categories({
 
   const pagination = meta?.pagination;
 
-  console.log("categories data =>", data);
+  console.log("categories data now =>", data);
   return (
     <>
       <HeadLabel />

@@ -9,10 +9,11 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 
-interface PaginationProps {
+export interface PaginationProps {
   currentPage: number;
   totalPages: number;
   baseUrl: string;
+  onPageChange?: (page: number) => void;
 }
 
 export default function PaginationComponent({ currentPage, totalPages, baseUrl }: PaginationProps) {

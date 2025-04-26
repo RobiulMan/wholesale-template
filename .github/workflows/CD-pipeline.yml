@@ -15,17 +15,17 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Pull Docker image
-        run: sudo docker pull robiul692/sufialtd-frontend:latest
+        run: docker pull robiul692/sufialtd-frontend:latest
 
       - name: Stop and remove old container
-        run: sudo docker rm -f sufiashop-frontend || true
+        run: docker rm -f sufiashop-frontend || true
 
       - name: Run Docker container
         env:
           NEXT_PUBLIC_STRAPI_API_URL: ${{ secrets.NEXT_PUBLIC_STRAPI_API_URL }}
           NEXT_PUBLIC_STRAPI_API_TOKEN: ${{ secrets.NEXT_PUBLIC_STRAPI_API_TOKEN }}
         run: |
-          sudo docker run -d --name sufiashop-frontend \
+          docker run -d --name sufiashop-frontend \
           --network=Strapi \
           -p 3000:3000 \
           -e NEXT_PUBLIC_STRAPI_API_URL=$NEXT_PUBLIC_STRAPI_API_URL \

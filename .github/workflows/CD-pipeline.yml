@@ -21,10 +21,13 @@ jobs:
         run: sudo docker rm -f sufiashop-frontend || true
 
       - name: Run Docker container
+        env:
+          NEXT_PUBLIC_STRAPI_API_URL: ${{ secrets.NEXT_PUBLIC_STRAPI_API_URL }}
+          NEXT_PUBLIC_STRAPI_API_TOKEN: ${{ secrets.NEXT_PUBLIC_STRAPI_API_TOKEN }}
         run: |
           sudo docker run -d --name sufiashop-frontend \
           --network=Strapi \
           -p 3000:3000 \
-          -e NEXT_PUBLIC_STRAPI_API_URL=http://38.242.143.11:1337 \
-          -e NEXT_PUBLIC_STRAPI_API_TOKEN="ad04916c2e208e355983a53799571535bdc9fc3075eb2329a3237c1776109900f58478b931631b3c1aecec03d79164483d2bd13b9c18d54744919e3b94f607140d349e7b8f727fdcb15ad02886d9d72b920aab3cf2e501de25c6e8e2f1944f093cbec3218ba958b7ab9c04ae81ef7cc075d7dfb300504be7449cc7e87cbfecb0" \
+          -e NEXT_PUBLIC_STRAPI_API_URL=$NEXT_PUBLIC_STRAPI_API_URL \
+          -e NEXT_PUBLIC_STRAPI_API_TOKEN=$NEXT_PUBLIC_STRAPI_API_TOKEN \
           robiul692/sufialtd-frontend:latest

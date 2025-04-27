@@ -82,7 +82,7 @@ export const fetchDataFromStrapi = async (
      clearTimeout(timeoutId);
     
      // Better error logging with specific timeout detection
-     if (error.name === 'AbortError') {
+     if (error instanceof Error && error.name === 'AbortError') {
        console.error(`Request timeout after 15 seconds for ${apiUrl}`);
      } else {
        console.error(`API or validation error for ${apiUrl}:`, error);

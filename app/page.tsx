@@ -17,7 +17,7 @@ export default async function Home() {
     "/api/products?populate=*",
     undefined,
     false,
-    { next: { tags: ["products"], revalidate: 3600 } },
+    // { next: { tags: ["products"], revalidate: 3600 } },
   );
   console.log("data on page =>", data);
 

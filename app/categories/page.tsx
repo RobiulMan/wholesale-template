@@ -15,16 +15,6 @@ export const metadata = {
   description: "Categories page",
 };
 
-export async function generateStaticParams() {
-  const { meta } = await fetchPaginatedProducts(1, 15);
-  const totalPages = meta?.pagination?.pageCount || 1;
-
-  const params = [];
-  for (let page = 1; page <= totalPages; page++) {
-    params.push({ page: page.toString() });
-  }
-  return params;
-}
 export default async function Categories({
   searchParams,
 }: {

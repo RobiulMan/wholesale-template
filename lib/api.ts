@@ -29,8 +29,8 @@ export const fetchDataFromStrapi = async (
             ? "categories"
             : "content",
       ],
-      // Optional time-based revalidation as fallback
-      ...(options.next?.revalidate && { revalidate: options.next.revalidate }),
+      // // Optional time-based revalidation as fallback
+      // ...(options.next?.revalidate && { revalidate: options.next.revalidate }),
     },
     ...options,
     signal: controller.signal,

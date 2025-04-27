@@ -78,8 +78,17 @@ export const fetchDataFromStrapi = async (
       meta: responseData.meta,
     };
   } catch (error) {
-    console.error("API or validation error:", error);
-    return { data: [] };
+     // Clear the timeout in case of error
+     clearTimeout(timeoutId);
+    
+     // Better error logging with specific timeout detection
+     if (error.name === 'AbortError') {
+       console.error(`Request timeout after 15 seconds for ${apiUrl}`);
+     } else {
+       console.error(`API or validation error for ${apiUrl}:`, error);
+     }
+     
+     return { data: [], meta: { pagination: { page: 1, pageCount: 1 } } };
   }
 };
 

@@ -11,8 +11,6 @@ export const fetchDataFromStrapi = async (
     next?: { tags?: string[]; revalidate?: number };
   } = {},
 ): Promise<{ data: ValidatedProduct[]; meta?: any }> => {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 15000); // 15 second timeout
 
 
   const fetchOption = {
@@ -29,11 +27,10 @@ export const fetchDataFromStrapi = async (
             ? "categories"
             : "content",
       ],
-      // // Optional time-based revalidation as fallback
-      // ...(options.next?.revalidate && { revalidate: options.next.revalidate }),
+      // Optional time-based revalidation as fallback
+      ...(options.next?.revalidate && { revalidate: options.next.revalidate }),
     },
     ...options,
-    signal: controller.signal,
   };
 
   console.log("testing url =>", STRAPI_API_URL);
@@ -52,7 +49,6 @@ export const fetchDataFromStrapi = async (
   try {
     const response = await fetch(apiUrl, fetchOption);
 
-    clearTimeout(timeoutId);
 
     if (!response.ok) {
       console.error(`API error: ${response.status} ${response.statusText}`);
@@ -79,7 +75,6 @@ export const fetchDataFromStrapi = async (
     };
   } catch (error) {
      // Clear the timeout in case of error
-     clearTimeout(timeoutId);
     
      // Better error logging with specific timeout detection
      if (error instanceof Error && error.name === 'AbortError') {

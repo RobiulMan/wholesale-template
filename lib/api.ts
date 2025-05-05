@@ -148,6 +148,7 @@ export const fetchCategories = async (
     }
 
     // Return the array of categories
+    console.log(data.data)
     return data.data;
   } catch (error) {
     console.error("API or validation error:", error);

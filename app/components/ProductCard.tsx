@@ -12,7 +12,7 @@ import Link from "next/link";
 const ProductCard = ({ product }: { product: Product }) => {
 
   return (
-    <Card className="group w-64 overflow-hidden shadow-md rounded-3xl dark:bg-slate-700 dark:border-none border-gray-200 py-0 ">
+    <Card className="group w-75 overflow-hidden shadow-md rounded-3xl dark:bg-slate-700 dark:border-none border-gray-200 py-0 ">
       <Link href={`/products/${product?.slug}`}>
         <div className="p-4">
           <Badge

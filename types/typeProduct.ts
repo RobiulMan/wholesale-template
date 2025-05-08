@@ -37,7 +37,7 @@ export interface Product {
   name: string;
   subtitle: string;
   price: number;
-  description: string[]; // Assuming this is an array of strings, adjust if needed
+  description: string[] | null; // Assuming this is an array of strings, adjust if needed
   size: string | null;
   original_price: number | null;
   slug: string;

@@ -15,7 +15,7 @@ export const siteConfig = {
   ogImage: `${getBaseUrl()}/images/excellusense-og-image.jpg`, // Relative to domain
 };
 
-console.log(getBaseUrl());
+
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

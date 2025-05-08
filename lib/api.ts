@@ -33,7 +33,7 @@ export const fetchDataFromStrapi = async (
     ...options,
   };
 
-  console.log("testing url =>", STRAPI_API_URL);
+
   let apiUrl = `${STRAPI_API_URL}${url}`;
 
   if (idOrSlug) {

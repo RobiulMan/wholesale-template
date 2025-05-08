@@ -10,9 +10,11 @@ import RichTextRenderer from "@/app/components/RichTextRenderer";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
+import WishlistButton from "@/app/components/WishlistButton";
+import { Product } from "@/types/typeProduct";
 
 export async function generateMetadata({ params }: any): Promise<Metadata> {
-  const {data} = await fetchDataFromStrapi("", params.slug, true, {
+  const { data } = await fetchDataFromStrapi("", params.slug, true, {
     next: { tags: ["products/slug"] },
   });
 
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  const {data}  = await fetchDataFromStrapi(
+  const { data } = await fetchDataFromStrapi(
     "/api/products?fields[0]=slug",
     undefined,
     false,
@@ -34,7 +36,7 @@ export async function generateStaticParams() {
 }
 
 export default async function SingleProductPage({ params }: any) {
-  const {data} = await fetchDataFromStrapi("", params.slug, true, {
+  const { data } = await fetchDataFromStrapi("", params.slug, true, {
     next: { tags: ["products"] },
   });
 
@@ -71,12 +73,7 @@ export default async function SingleProductPage({ params }: any) {
                 <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-4">
                   {/* ${product.price} USD */}
                 </p>
-                <Button
-                  size="icon"
-                  className="rounded-full bg-gray-700 text-white hover:bg-gray-900 cursor-pointer "
-                >
-                  <Heart className="h-5 w-5" />
-                </Button>
+                <WishlistButton product={product as Product} />
               </div>
               <h3 className="text-2xl font-bold text-gray-800 dark:text-white">
                 {product.name}

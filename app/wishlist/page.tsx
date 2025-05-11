@@ -93,11 +93,8 @@ export default function WishlistPage() {
         <div className="container flex justify-center space-x-5 mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-center">
             {/* Render skeletons during initial loading */}
-            {initialLoading
-              ? Array.from({ length: itemsPerPage }).map((_, index) => (
-                  <ProductCardSkeleton key={index} />
-                ))
-              : visibleItems.length > 0 ? (
+            {
+              visibleItems.length > 0 ? (
                   visibleItems.map((product) => (
                     <ProductCard product={product} key={product.id} onRemove={handleRemoveFromWishlist}/>
                   ))
@@ -111,13 +108,28 @@ export default function WishlistPage() {
         {/* Observer element */}
         <div ref={observerRef} className="h-10">
           {/* Render skeletons during infinite scrolling */}
-          {scrollLoading &&
+          {/* {scrollLoading &&
             Array.from({ length: 10 }).map((_, index) => (
               <ProductCardSkeleton key={`scroll-${index}`} />
-            ))}
+            ))} */}
         </div>
       </div>
       <FooterSection />
     </>
   );
 }
+
+
+// {initialLoading
+//               ? Array.from({ length: itemsPerPage }).map((_, index) => (
+//                   <ProductCardSkeleton key={index} />
+//                 ))
+//               : visibleItems.length > 0 ? (
+//                   visibleItems.map((product) => (
+//                     <ProductCard product={product} key={product.id} onRemove={handleRemoveFromWishlist}/>
+//                   ))
+//                 ) : (
+//                   <p className="text-center text-gray-600 dark:text-gray-300">
+//                     Your wishlist is empty.
+//                   </p>
+//                 )}

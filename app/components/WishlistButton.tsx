@@ -4,7 +4,13 @@ import { Product } from "@/types/typeProduct";
 import { Heart } from "lucide-react";
 import { useState, useEffect } from "react";
 
-const WishlistButton = ({ product }: { product: Product }) => {
+const WishlistButton = ({
+  product,
+  onRemove,
+}: {
+  product: Product;
+  onRemove?: (productId: number) => void; // Optional callback for parent notification
+}) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
   // Check if the product is in the wishlist after the component mounts
@@ -19,9 +25,14 @@ const WishlistButton = ({ product }: { product: Product }) => {
     if (isWishlisted) {
       // Remove product from wishlist
       const updatedWishlist = wishlist.filter(
-        (item: Product) => item.id !== product.id,
+        (item: Product) => item.id !== product.id
       );
       localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
+
+      // Notify parent component if onRemove is provided
+      if (onRemove) {
+        onRemove(product.id);
+      }
     } else {
       // Add product to wishlist
       wishlist.push(product);

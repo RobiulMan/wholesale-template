@@ -5,7 +5,13 @@ import { Product } from "@/types/typeProduct";
 import Link from "next/link";
 import WishlistButton from "./WishlistButton";
 
-const ProductCard = ({ product }: { product: Product }) => {
+const ProductCard = ({
+  product,
+  onRemove,
+}: {
+  product: Product;
+  onRemove?: (productId: number) => void;
+}) => {
   return (
     <Card className="group w-75 overflow-hidden shadow-md rounded-3xl dark:bg-slate-700 dark:border-none border-gray-200 py-0 ">
       <Link href={`/products/${product?.slug}`}>
@@ -56,7 +62,7 @@ const ProductCard = ({ product }: { product: Product }) => {
              */}
             {product?.subtitle?.slice(0, 20)}...
           </p>
-          <WishlistButton product={product} />
+          <WishlistButton product={product} onRemove={onRemove} />
         </CardFooter>
       </div>
     </Card>

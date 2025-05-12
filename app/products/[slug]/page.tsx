@@ -13,8 +13,13 @@ import Link from "next/link";
 import WishlistButton from "@/app/components/WishlistButton";
 import { Product } from "@/types/typeProduct";
 
-export async function generateMetadata({ params }: any): Promise<Metadata> {
-  const { data } = await fetchDataFromStrapi("", params.slug, true, {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }>}): Promise<Metadata> {
+  const {slug} = await params;
+  if (!slug) {
+    return { title: "Product Not Found" };
+  }
+
+  const { data } = await fetchDataFromStrapi("", slug, true, {
     next: { tags: ["products/slug"] },
   });
 
@@ -35,8 +40,13 @@ export async function generateStaticParams() {
   return data.map((product) => ({ slug: product.slug }));
 }
 
-export default async function SingleProductPage({ params }: any) {
-  const { data } = await fetchDataFromStrapi("", params.slug, true, {
+export default async function SingleProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const {slug} = await params;
+  if (!slug) {
+    return notFound();
+  }
+
+  const { data } = await fetchDataFromStrapi("", slug, true, {
     next: { tags: ["products"] },
   });
 

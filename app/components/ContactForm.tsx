@@ -152,9 +152,9 @@ export default function ContactForm() {
                     </h3>
                     <Link
                       className="text-gray-600 hover:underline"
-                      href="mailto:excellusense@gmail.com"
+                      href="mailto:support@excellusense.com"
                     >
-                      excellusense@gmail.com
+                      support@excellusense.com
                     </Link>
                   </div>
                 </div>

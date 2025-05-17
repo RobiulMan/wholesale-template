@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, Heart, Menu, Search, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +12,8 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import Link from "next/link";
 import ThemeToggleBtn from "./ThemeToggleBtn";
-
+import logo from '@/public/logo/excellusense white log.png'
+import Logo from "./Logo";
 const categoiresMenu = [
   {
     name: "Home Chargers",
@@ -63,7 +65,8 @@ const Navbar = () => {
         <Link href="/">
           <div className="flex items-center space-x-2">
             <span className="text-xl font-bold text-foreground uppercase">
-              excellusense
+             <Logo />
+              
             </span>
           </div>
         </Link>

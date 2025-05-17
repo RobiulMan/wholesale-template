@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
 import JsonLd from "@/app/components/JsonLd/JsonLd";
+import Logo from "./Logo";
 const FooterSection = () => {
   const currentYear = new Date().getFullYear();
 
@@ -40,7 +41,7 @@ const FooterSection = () => {
           mainEntity: {
             "@type": "ContactPoint",
             telephone: "+1 (316) 208-6583",
-            email: "excellusense@gmail.com",
+            email: "support@excellusense.com",
             contactType: "customer service",
             areaServed: ["US", "CA", "UK", "Europe"],
             availableLanguage: ["English"],
@@ -60,7 +61,9 @@ const FooterSection = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Company Info */}
             <div>
-              <h3 className="text-xl font-bold mb-4 uppercase">excellusense</h3>
+              
+                <Logo />
+              
               <p className="mb-4 text-muted-foreground">
                 Excellusense Wholesale Trading Supplies . is a leading provider
                 of mobile and electronic accessories products to wholesalers and
@@ -171,9 +174,9 @@ const FooterSection = () => {
                   <span className="text-muted-foreground">
                     <Link
                       className="text-gray-600 hover:underline"
-                      href="mailto:excellusense@gmail.com"
+                      href="mailto:support@excellusense.com"
                     >
-                      excellusense@gmail.com
+                      support@excellusense.com
                     </Link>
                   </span>
                 </li>

@@ -31,7 +31,7 @@ export default function Contact() {
           mainEntity: {
             "@type": "ContactPoint",
             telephone: "+1 (316) 208-6583",
-            email: "excellusense@gmail.com",
+            email: "support@excellusense.com",
             contactType: "customer service",
             areaServed: ["US", "CA", "UK", "Europe"],
             availableLanguage: ["English"],

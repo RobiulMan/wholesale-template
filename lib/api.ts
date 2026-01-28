@@ -11,8 +11,6 @@ export const fetchDataFromStrapi = async (
     next?: { tags?: string[]; revalidate?: number };
   } = {},
 ): Promise<{ data: ValidatedProduct[]; meta?: any }> => {
-
-
   const fetchOption = {
     method: "GET",
     headers: {
@@ -33,7 +31,6 @@ export const fetchDataFromStrapi = async (
     ...options,
   };
 
-
   let apiUrl = `${STRAPI_API_URL}${url}`;
 
   if (idOrSlug) {
@@ -48,7 +45,6 @@ export const fetchDataFromStrapi = async (
 
   try {
     const response = await fetch(apiUrl, fetchOption);
-
 
     if (!response.ok) {
       console.error(`API error: ${response.status} ${response.statusText}`);
@@ -74,16 +70,8 @@ export const fetchDataFromStrapi = async (
       meta: responseData.meta,
     };
   } catch (error) {
-     // Clear the timeout in case of error
-    
-     // Better error logging with specific timeout detection
-     if (error instanceof Error && error.name === 'AbortError') {
-       console.error(`Request timeout after 15 seconds for ${apiUrl}`);
-     } else {
-       console.error(`API or validation error for ${apiUrl}:`, error);
-     }
-     
-     return { data: [], meta: { pagination: { page: 1, pageCount: 1 } } };
+    console.error("API or validation error:", error);
+    return { data: [] };
   }
 };
 
@@ -148,7 +136,6 @@ export const fetchCategories = async (
     }
 
     // Return the array of categories
-    console.log(data.data)
     return data.data;
   } catch (error) {
     console.error("API or validation error:", error);
@@ -184,3 +171,64 @@ export const getAllCategorySlugs = async (
     return [];
   }
 };
+
+export const makePaymentRequest = async (endpoint: any, payload: any) => {
+  const res = await fetch(`${STRAPI_API_URL}${endpoint}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const data = await res.json();
+  return data;
+};
+
+// export const fetchOrderById = async () => {
+//   if (!orderId) {
+//     setError("Order ID not found");
+//     setLoading(false);
+//     return;
+//   }
+//
+//   try {
+//     // const fetchOption = {
+//     //   method: "GET",
+//     //   headers: {
+//     //     Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+//     //   },
+//     //   ...options,
+//     // };
+//     const res = await fetch(
+//       `${process.env.NEXT_PUBLIC_STRAPI_API_URL || "http://localhost:1337"}/api/cod-orders?filters[id][$eq]=${orderId}`,
+//       {
+//         method: "GET",
+//         headers: {
+//           "Content-Type": "application/json",
+//           Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+//         },
+//       },
+//     );
+//
+//     if (!res.ok) {
+//       throw new Error("Failed to fetch order");
+//     }
+//
+//     const data = await res.json();
+//
+//     // Check if we have results
+//     if (data.orders?.results?.length > 0) {
+//       const strapiOrder = data.orders.results[0];
+//       const transformedOrder = transformStrapiOrder(strapiOrder);
+//       setOrder(transformedOrder);
+//     } else {
+//       throw new Error("Order not found");
+//     }
+//   } catch (err) {
+//     setError(err instanceof Error ? err.message : "Error loading invoice");
+//   } finally {
+//     setLoading(false);
+//   }
+// };

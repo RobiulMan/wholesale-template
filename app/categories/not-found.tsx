@@ -1,12 +1,11 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import HeadLabel from "@/app/components/HeadLebel";
-import Navbar from "@/app/components/Navbar";
-import FooterSection from "@/app/components/FooterSection";
-
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import HeadLabel from '@/app/components/HeadLebel';
+import Navbar from '@/app/components/Navbar';
+import FooterSection from '@/app/components/FooterSection';
 
 export default function NotFound() {
   const router = useRouter();
@@ -15,7 +14,7 @@ export default function NotFound() {
   // Auto-redirect after countdown
   useEffect(() => {
     const timer = setTimeout(() => {
-      router.push("/");
+      router.push('/');
     }, countdown * 1000);
 
     const interval = setInterval(() => {
@@ -30,16 +29,13 @@ export default function NotFound() {
 
   return (
     <>
-      <HeadLabel />
       <Navbar />
       <div className="w-full min-h-[70vh] bg-slate-50 dark:bg-gray-900 py-12 flex items-center justify-center transition-colors duration-300">
         <div className="container mx-auto px-4 text-center">
           <div className="relative mb-8">
             <h1 className="text-9xl font-bold text-emerald-500 opacity-20">404</h1>
             <div className="absolute inset-0 flex items-center justify-center">
-              <h2 className="text-3xl font-bold text-gray-800 dark:text-white">
-                Page Not Found
-              </h2>
+              <h2 className="text-3xl font-bold text-gray-800 dark:text-white">Page Not Found</h2>
             </div>
           </div>
 

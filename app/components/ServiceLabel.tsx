@@ -1,11 +1,11 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import airplane from "@/public/service-icons/airplane-green.png";
-import customer from "@/public/service-icons/customer-service-green.png";
-import money from "@/public/service-icons/money-green.png";
-import quality from "@/public/service-icons/quality-assurance-green.png";
+import airplane from '@/public/service-icons/airplane-green.png';
+import customer from '@/public/service-icons/customer-service-green.png';
+import money from '@/public/service-icons/money-green.png';
+import quality from '@/public/service-icons/quality-assurance-green.png';
 
-import { StaticImageData } from "next/image";
+import { StaticImageData } from 'next/image';
 
 interface FeatureItem {
   icon: StaticImageData;
@@ -18,37 +18,40 @@ const ServiceLabel = () => {
     {
       icon: airplane, // You'll need to create these SVG icons
       title: "UK's, US, CA, EUROP leading suppliers of",
-      description: "wholesale mobile and electronic accessories products",
+      description: 'wholesale mobile and electronic accessories products',
     },
     {
       icon: money,
-      title: "a decade years experience",
-      description: "securing quality products and competitive pricing",
+      title: 'a decade years experience',
+      description: 'securing quality products and competitive pricing',
     },
     {
       icon: quality,
-      title: "Branded products with",
-      description: "instant availability and next day delivery",
+      title: 'Branded products with',
+      description: 'instant availability and next day delivery',
     },
     {
       icon: customer,
-      title: "Excellent customer service",
-      description: "and competitive stock solution",
+      title: 'Excellent customer service',
+      description: 'and competitive stock solution',
     },
   ];
 
   return (
-    <div className=" dark:bg-gray-800 w-full bg-gray-100 py-12 ">
-      <div className="container mx-auto">
+    <div className=" md:absolute md:left-0 w-full  md:-translate-y-1/2  flex items-center justify-center md:bg-transparent z-20 pointer-events-none">
+      <div className="container mx-auto pointer-events-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, index) => (
-            <div key={index} className="flex items-center space-x-4 px-4">
-              <div className="flex-shrink-0">
+            <div
+              key={index}
+              className="flex items-center space-x-4 dark:bg-gray-800 bg-gray-200 p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
+            >
+              <div className="flex-shrink-0 dark:bg-gray-900 bg-gray-100 p-4 rounded-full">
                 <Image
                   src={feature.icon}
                   alt={feature.title}
-                  width={40}
-                  height={40}
+                  width={30}
+                  height={30}
                   className="object-contain"
                 />
               </div>
@@ -56,9 +59,7 @@ const ServiceLabel = () => {
                 <h3 className="text-sm font-medium text-gray-700 dark:text-gray-200">
                   {feature.title}
                 </h3>
-                <p className="text-sm text-gray-600  dark:text-gray-200">
-                  {feature.description}
-                </p>
+                <p className="text-sm text-gray-600  dark:text-gray-200">{feature.description}</p>
               </div>
             </div>
           ))}

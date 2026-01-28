@@ -9,7 +9,6 @@ import JsonLd from "@/app/components/JsonLd/JsonLd";
 export default function Contact() {
   return (
     <>
-      <HeadLabel />
       <JsonLd
         data={{
           "@context": "https://schema.org",

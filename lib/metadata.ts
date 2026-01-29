@@ -1,21 +1,19 @@
-import { Metadata } from "next";
+import { Metadata } from 'next';
 
 // Dynamic URL based on environment
 const getBaseUrl = () => {
-  return process.env.NODE_ENV === "development"
-    ? "http://localhost:3000"
-    : process.env.NEXT_PUBLIC_SITE_URL || "https://excellusense.com";
+  return process.env.NODE_ENV === 'development'
+    ? 'http://localhost:3000'
+    : process.env.NEXT_PUBLIC_SITE_URL || 'https://excellusense.com';
 };
 
 export const siteConfig = {
-  name: "Excellusense",
+  name: 'Excellusense',
   description:
-    "Excellusense Wholesale Trading Supplies . is a leading provider of mobile and electronic accessories products to wholesalers and retailers in the US, CA, UK and Europe.",
+    'Excellusense Wholesale Trading Supplies . is a leading provider of mobile and electronic accessories products to wholesalers and retailers in the US, CA, UK and Europe.',
   url: getBaseUrl(),
   ogImage: `${getBaseUrl()}/images/excellusense-og-image.jpg`, // Relative to domain
 };
-
-
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -25,42 +23,42 @@ export const baseMetadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "wholesale",
-    "mobile products",
-    "accessories products",
-    "bulk order",
-    " mobile  accessories",
-    "electronic accessories",
-    "wholesale trading supplies",
-    "wholesale mobile products",
-    "wholesale accessories products",
-    "wholesale electronic accessories",
-    "bulk order mobile products",
-    "bulk order accessories products",
-    "bulk order electronic accessories",
-    "wholesalers in US",
-    "wholesalers in CA",
-    "wholesalers in UK",
-    "wholesalers in Europe",
-    "wholesalers",
-    "retailers",
-    "trading supplies",
-    "Excellusense",
+    'wholesale',
+    'mobile products',
+    'accessories products',
+    'bulk order',
+    ' mobile  accessories',
+    'electronic accessories',
+    'wholesale trading supplies',
+    'wholesale mobile products',
+    'wholesale accessories products',
+    'wholesale electronic accessories',
+    'bulk order mobile products',
+    'bulk order accessories products',
+    'bulk order electronic accessories',
+    'wholesalers in US',
+    'wholesalers in CA',
+    'wholesalers in UK',
+    'wholesalers in Europe',
+    'wholesalers',
+    'retailers',
+    'trading supplies',
+    'Excellusense',
   ],
-  authors: [{ name: "Excellusense LLC." }],
-  creator: "Excellusense LLC.",
-  publisher: "Excellusense LLC.",
+  authors: [{ name: 'Excellusense LLC.' }],
+  creator: 'Excellusense LLC.',
+  publisher: 'Excellusense LLC.',
   formatDetection: {
     email: true,
     address: true,
     telephone: true,
   },
   alternates: {
-    canonical: "/",
+    canonical: '/',
   },
   openGraph: {
-    type: "website",
-    locale: "en_US",
+    type: 'website',
+    locale: 'en_US',
     url: siteConfig.url,
     title: `${siteConfig.name} | Wholesale Trading Supplies .`,
     description: siteConfig.description,
@@ -70,16 +68,16 @@ export const baseMetadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "Excellusense - Wholesale Trading Supplies.",
+        alt: 'Excellusense - Wholesale Trading Supplies.',
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: 'summary_large_image',
     title: `${siteConfig.name} | Wholesale Trading Supplies.`,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: "@excellusense",
+    creator: '@excellusense',
   },
   robots: {
     index: true,
@@ -87,18 +85,18 @@ export const baseMetadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+    icon: '/favicon.ico',
+    shortcut: '/favicon-16x16.png',
+    apple: '/apple-touch-icon.png',
   },
   verification: {
-    google: "google-site-verification-code",
-    yandex: "yandex-verification-code",
+    google: 'google-site-verification-code',
+    yandex: 'yandex-verification-code',
   },
 };

@@ -1,5 +1,5 @@
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const ProductCardSkeleton = () => {
   return (
@@ -13,7 +13,10 @@ const ProductCardSkeleton = () => {
         {/* Image skeleton */}
         <div className="flex justify-center p-2">
           <div className="relative h-32 w-full">
-            <div className="relative h-32 mx-auto" style={{ width: "140px" }}>
+            <div
+              className="relative h-32 mx-auto"
+              style={{ width: '140px' }}
+            >
               <Skeleton className="h-full w-full" />
             </div>
           </div>

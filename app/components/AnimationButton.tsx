@@ -1,14 +1,9 @@
-"use client";
+'use client';
 
-import React from "react";
-import Link from "next/link";
+import React from 'react';
+import Link from 'next/link';
 
-type AnimationStyle =
-  | "slide-right"
-  | "slide-left"
-  | "slide-center"
-  | "grow"
-  | "fade";
+type AnimationStyle = 'slide-right' | 'slide-left' | 'slide-center' | 'grow' | 'fade';
 
 interface AnimatedButtonProps {
   href: string;
@@ -20,24 +15,24 @@ interface AnimatedButtonProps {
 const AnimatedButton = ({
   href,
   children,
-  animationStyle = "slide-right",
-  className = "",
+  animationStyle = 'slide-right',
+  className = '',
 }: AnimatedButtonProps) => {
   // Different border animation styles
   const borderAnimations = {
-    "slide-right": `
+    'slide-right': `
       after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-0 
       after:bg-blue-500 dark:after:bg-blue-400 
       after:transition-all after:duration-300 after:ease-out 
       hover:after:w-full
     `,
-    "slide-left": `
+    'slide-left': `
       after:absolute after:right-0 after:bottom-0 after:h-0.5 after:w-0 
       after:bg-blue-500 dark:after:bg-blue-400 
       after:transition-all after:duration-300 after:ease-out 
       hover:after:w-full hover:after:right-auto hover:after:left-0
     `,
-    "slide-center": `
+    'slide-center': `
       after:absolute after:left-1/2 after:bottom-0 after:h-0.5 after:w-0 
       after:bg-blue-500 dark:after:bg-blue-400 
       after:transition-all after:duration-300 after:ease-out 

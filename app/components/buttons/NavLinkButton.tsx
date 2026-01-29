@@ -1,4 +1,4 @@
-import Link from "next/dist/client/link";
+import Link from 'next/dist/client/link';
 
 function NavLink({ href, label }: { href: string; label: string }) {
   return (
@@ -20,13 +20,15 @@ function MobileNavLink({
   onClick?: () => void;
 }) {
   return (
-    <Link href={href} onClick={onClick}>
+    <Link
+      href={href}
+      onClick={onClick}
+    >
       <span className="dark:hover:text-[#6cd687] hover:text-[#6cd687] px-4 py-2 dark:text-white text-slate-900 hover:text-text-[#6cd687] hover:bg-slate-800/50 rounded-lg transition-colors duration-200 block">
         {label}
       </span>
     </Link>
   );
 }
-
 
 export { MobileNavLink, NavLink };

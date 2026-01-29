@@ -25,7 +25,7 @@ export class LoggerService {
       ...context,
       // Ensure timestamp is always a number
       timestamp:
-        typeof context.timestamp === "string"
+        typeof context.timestamp === 'string'
           ? new Date(context.timestamp).getTime()
           : context.timestamp || Date.now(),
     };
@@ -44,19 +44,19 @@ export class LoggerService {
     const parts = [this.context.requestId];
     if (this.context.userId) parts.push(`uid:${this.context.userId}`);
     if (this.context.sessionId) parts.push(`sid:${this.context.sessionId}`);
-    return `[${parts.join("|")}]`;
+    return `[${parts.join('|')}]`;
   }
 
   private formatDuration(): string {
-    if (!this.context.duration) return "";
+    if (!this.context.duration) return '';
     return ` (${this.context.duration}ms)`;
   }
 
   private maskSensitiveData(data: string): string {
     // Mask emails
-    data = data.replace(/[\w\.-]+@[\w\.-]+\.\w+/g, "[EMAIL]");
+    data = data.replace(/[\w\.-]+@[\w\.-]+\.\w+/g, '[EMAIL]');
     // Mask phone numbers
-    data = data.replace(/\d{3}-\d{3}-\d{4}/g, "[PHONE]");
+    data = data.replace(/\d{3}-\d{3}-\d{4}/g, '[PHONE]');
     // Truncate long strings
     if (data.length > 100) return `${data.substring(0, 100)}...`;
     return data;
@@ -66,10 +66,10 @@ export class LoggerService {
     try {
       const urlObj = new URL(url);
       // Remove sensitive params like tokens
-      const sensitiveParams = ["token", "apikey", "password", "authorization"];
+      const sensitiveParams = ['token', 'apikey', 'password', 'authorization'];
       sensitiveParams.forEach((param) => {
         if (urlObj.searchParams.has(param)) {
-          urlObj.searchParams.set(param, "[MASKED]");
+          urlObj.searchParams.set(param, '[MASKED]');
         }
       });
       return urlObj.toString();
@@ -78,12 +78,7 @@ export class LoggerService {
     }
   }
 
-  private createLogEntry(
-    level: string,
-    message: string,
-    data?: any,
-    error?: Error | any,
-  ) {
+  private createLogEntry(level: string, message: string, data?: any, error?: Error | any) {
     return {
       level,
       timestamp: this.formatTimestamp(),
@@ -103,47 +98,47 @@ export class LoggerService {
   }
 
   private logToConsole(entry: any): void {
-    if (process.env.NODE_ENV === "development") {
+    if (process.env.NODE_ENV === 'development') {
       const emoji = this.getEmoji(entry.level);
       const style = this.getConsoleStyle(entry.level);
       console.log(
         `%c${emoji} [${entry.level}] ${entry.message}`,
         style,
-        entry.data || entry.error || "",
+        entry.data || entry.error || ''
       );
     } else {
       const method =
-        entry.level === "ERROR" || entry.level === "CRITICAL"
-          ? "error"
-          : entry.level === "WARNING"
-            ? "warn"
-            : "log";
+        entry.level === 'ERROR' || entry.level === 'CRITICAL'
+          ? 'error'
+          : entry.level === 'WARNING'
+            ? 'warn'
+            : 'log';
       console[method](JSON.stringify(entry));
     }
   }
 
   private getEmoji(level: string): string {
     const emojis: Record<string, string> = {
-      DEBUG: "🔍",
-      INFO: "ℹ️",
-      SUCCESS: "✅",
-      WARNING: "⚠️",
-      ERROR: "❌",
-      CRITICAL: "🔴",
+      DEBUG: '🔍',
+      INFO: 'ℹ️',
+      SUCCESS: '✅',
+      WARNING: '⚠️',
+      ERROR: '❌',
+      CRITICAL: '🔴',
     };
-    return emojis[level] || "📝";
+    return emojis[level] || '📝';
   }
 
   private getConsoleStyle(level: string): string {
     const styles: Record<string, string> = {
-      DEBUG: "color: #7c3aed",
-      INFO: "color: #3b82f6",
-      SUCCESS: "color: #10b981",
-      WARNING: "color: #f59e0b",
-      ERROR: "color: #ef4444",
-      CRITICAL: "color: #dc2626",
+      DEBUG: 'color: #7c3aed',
+      INFO: 'color: #3b82f6',
+      SUCCESS: 'color: #10b981',
+      WARNING: 'color: #f59e0b',
+      ERROR: 'color: #ef4444',
+      CRITICAL: 'color: #dc2626',
     };
-    return styles[level] || "color: #6b7280";
+    return styles[level] || 'color: #6b7280';
   }
 
   private queueLog(entry: any): void {
@@ -166,18 +161,15 @@ export class LoggerService {
     this.logQueue = [];
 
     try {
-      await fetch("/api/logs/aggregator", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      await fetch('/api/logs/aggregator', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(logsToSend),
       });
     } catch (error) {
-      console.error("Failed to send logs to server:", error);
+      console.error('Failed to send logs to server:', error);
       // Re-queue logs if failed
-      this.logQueue = [...logsToSend, ...this.logQueue].slice(
-        0,
-        this.maxQueueSize,
-      );
+      this.logQueue = [...logsToSend, ...this.logQueue].slice(0, this.maxQueueSize);
     }
   }
 
@@ -186,31 +178,31 @@ export class LoggerService {
   // ========================================================================
 
   info(message: string, data?: any): void {
-    const log = this.createLogEntry("INFO", message, data);
+    const log = this.createLogEntry('INFO', message, data);
     this.logToConsole(log);
     this.queueLog(log);
   }
 
   success(message: string, data?: any): void {
-    const log = this.createLogEntry("SUCCESS", message, data);
+    const log = this.createLogEntry('SUCCESS', message, data);
     this.logToConsole(log);
     this.queueLog(log);
   }
 
   warning(message: string, data?: any): void {
-    const log = this.createLogEntry("WARNING", message, data);
+    const log = this.createLogEntry('WARNING', message, data);
     this.logToConsole(log);
     this.queueLog(log);
   }
 
   error(message: string, error?: Error | any): void {
-    const log = this.createLogEntry("ERROR", message, undefined, error);
+    const log = this.createLogEntry('ERROR', message, undefined, error);
     this.logToConsole(log);
     this.queueLog(log);
   }
 
   critical(message: string, error?: Error | any): void {
-    const log = this.createLogEntry("CRITICAL", message, undefined, error);
+    const log = this.createLogEntry('CRITICAL', message, undefined, error);
     this.logToConsole(log);
     this.queueLog(log);
     // Immediately flush critical errors
@@ -218,8 +210,8 @@ export class LoggerService {
   }
 
   debug(message: string, data?: any): void {
-    if (process.env.NODE_ENV !== "development") return;
-    const log = this.createLogEntry("DEBUG", message, data);
+    if (process.env.NODE_ENV !== 'development') return;
+    const log = this.createLogEntry('DEBUG', message, data);
     this.logToConsole(log);
     this.queueLog(log);
   }
@@ -229,7 +221,7 @@ export class LoggerService {
   // ========================================================================
 
   logRequestStart(query: string, limit: number): void {
-    this.info("Search request initiated", {
+    this.info('Search request initiated', {
       query: this.maskSensitiveData(query),
       limit,
       timestamp: this.formatTimestamp(),
@@ -238,23 +230,23 @@ export class LoggerService {
 
   logValidation(isValid: boolean, errors?: string[]): void {
     if (isValid) {
-      this.success("Query validation passed", {
+      this.success('Query validation passed', {
         query: this.context.query,
       });
     } else {
-      this.warning("Query validation failed", { errors });
+      this.warning('Query validation failed', { errors });
     }
   }
 
   logStrapiRequest(url: string, method: string): void {
-    this.debug("Strapi API request", {
+    this.debug('Strapi API request', {
       url: this.maskUrl(url),
       method,
     });
   }
 
   logStrapiResponse(status: number, resultCount: number, total: number): void {
-    this.success("Strapi API response received", {
+    this.success('Strapi API response received', {
       status,
       resultsCount: resultCount,
       totalAvailable: total,
@@ -262,10 +254,8 @@ export class LoggerService {
   }
 
   logTransformation(inputCount: number, outputCount: number): void {
-    const successRate = ((outputCount / Math.max(inputCount, 1)) * 100).toFixed(
-      2,
-    );
-    this.success("Data transformation completed", {
+    const successRate = ((outputCount / Math.max(inputCount, 1)) * 100).toFixed(2);
+    this.success('Data transformation completed', {
       inputCount,
       outputCount,
       transformationSuccessRate: `${successRate}%`,
@@ -274,18 +264,16 @@ export class LoggerService {
 
   logRequestComplete(resultCount: number, duration: number): void {
     this.context.duration = duration;
-    this.success("Search request completed successfully", {
+    this.success('Search request completed successfully', {
       query: this.context.query,
       resultCount,
       duration: `${duration}ms`,
-      averageTimePerResult: `${(duration / Math.max(resultCount, 1)).toFixed(
-        2,
-      )}ms`,
+      averageTimePerResult: `${(duration / Math.max(resultCount, 1)).toFixed(2)}ms`,
     });
   }
 
   logError(errorMessage: string, statusCode: number, error?: Error): void {
-    this.error("Search request failed", {
+    this.error('Search request failed', {
       query: this.context.query,
       statusCode,
       errorMessage,
@@ -295,9 +283,9 @@ export class LoggerService {
 
   // Checkout-specific logging
   logOrderEvent(
-    event: "created" | "updated" | "cancelled" | "completed",
+    event: 'created' | 'updated' | 'cancelled' | 'completed',
     orderId: string,
-    details?: any,
+    details?: any
   ): void {
     this.success(`Order ${event}`, {
       orderId,
@@ -308,11 +296,11 @@ export class LoggerService {
   logPaymentTransaction(
     transactionId: string,
     amount: number,
-    status: "pending" | "success" | "failed",
+    status: 'pending' | 'success' | 'failed',
     method: string,
-    error?: Error,
+    error?: Error
   ): void {
-    const logMethod = status === "success" ? "success" : "warning";
+    const logMethod = status === 'success' ? 'success' : 'warning';
     this[logMethod](`Payment transaction ${status}`, {
       transactionId,
       amount,
@@ -321,14 +309,9 @@ export class LoggerService {
     });
   }
 
-  logPerformanceMetric(
-    metricName: string,
-    value: number,
-    unit: string,
-    threshold?: number,
-  ): void {
+  logPerformanceMetric(metricName: string, value: number, unit: string, threshold?: number): void {
     const isSlowOrHigh = threshold !== undefined && value > threshold;
-    const method = isSlowOrHigh ? "warning" : "info";
+    const method = isSlowOrHigh ? 'warning' : 'info';
 
     this[method](`Performance metric: ${metricName}`, {
       value,
@@ -343,7 +326,7 @@ export class LoggerService {
     collection: string,
     duration: number,
     success: boolean,
-    error?: Error,
+    error?: Error
   ): void {
     if (success) {
       this.success(`Database operation completed`, {
@@ -357,12 +340,11 @@ export class LoggerService {
   }
 
   logAuthEvent(
-    event: "login" | "logout" | "signup" | "failed",
+    event: 'login' | 'logout' | 'signup' | 'failed',
     userId?: string,
-    details?: any,
+    details?: any
   ): void {
-    const message =
-      event === "failed" ? "Authentication failed" : `User ${event}`;
+    const message = event === 'failed' ? 'Authentication failed' : `User ${event}`;
     this.info(message, {
       userId,
       event,
@@ -396,10 +378,7 @@ export class LoggerService {
  * const logger = createLogger('search-123');
  * const logger = createLogger('checkout-456', { userId: 'user-789' });
  */
-export function createLogger(
-  requestId: string,
-  context?: Partial<SearchContext>,
-): LoggerService {
+export function createLogger(requestId: string, context?: Partial<SearchContext>): LoggerService {
   const fullContext: SearchContext = {
     requestId,
     timestamp: Date.now(),
@@ -420,11 +399,9 @@ export function createLogger(
  */
 export function createLoggerWithAutoId(
   prefix: string,
-  context?: Partial<SearchContext>,
+  context?: Partial<SearchContext>
 ): LoggerService {
-  const requestId = `${prefix}-${Date.now()}-${Math.random()
-    .toString(36)
-    .substring(2, 9)}`;
+  const requestId = `${prefix}-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
 
   return createLogger(requestId, context);
 }

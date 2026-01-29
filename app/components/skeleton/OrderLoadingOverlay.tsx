@@ -1,8 +1,8 @@
-import { Loader2, CheckCircle2, Package } from "lucide-react";
+import { Loader2, CheckCircle2, Package } from 'lucide-react';
 
 interface OrderLoadingOverlayProps {
   isOpen: boolean;
-  status: "loading" | "processing" | "success";
+  status: 'loading' | 'processing' | 'success';
   orderNumber?: string;
 }
 
@@ -17,7 +17,7 @@ export default function OrderLoadingOverlay({
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
       <div className="bg-white dark:bg-slate-800 rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 text-center">
         {/* Loading State */}
-        {status === "loading" && (
+        {status === 'loading' && (
           <>
             <div className="flex justify-center mb-6">
               <Loader2 className="w-16 h-16 text-blue-500 animate-spin" />
@@ -37,7 +37,7 @@ export default function OrderLoadingOverlay({
         )}
 
         {/* Processing State */}
-        {status === "processing" && (
+        {status === 'processing' && (
           <>
             <div className="flex justify-center mb-6">
               <div className="relative">
@@ -53,15 +53,11 @@ export default function OrderLoadingOverlay({
             </p>
             <div className="space-y-2">
               <div className="flex items-center justify-between px-4 py-2 bg-gray-100 dark:bg-slate-700 rounded-lg">
-                <span className="text-sm text-gray-600 dark:text-gray-300">
-                  Payment Confirmed
-                </span>
+                <span className="text-sm text-gray-600 dark:text-gray-300">Payment Confirmed</span>
                 <CheckCircle2 className="w-5 h-5 text-green-500" />
               </div>
               <div className="flex items-center justify-between px-4 py-2 bg-gray-100 dark:bg-slate-700 rounded-lg">
-                <span className="text-sm text-gray-600 dark:text-gray-300">
-                  Processing Order
-                </span>
+                <span className="text-sm text-gray-600 dark:text-gray-300">Processing Order</span>
                 <Loader2 className="w-5 h-5 text-blue-500 animate-spin" />
               </div>
             </div>
@@ -69,7 +65,7 @@ export default function OrderLoadingOverlay({
         )}
 
         {/* Success State */}
-        {status === "success" && (
+        {status === 'success' && (
           <>
             <div className="flex justify-center mb-6">
               <CheckCircle2 className="w-16 h-16 text-green-500" />
@@ -77,14 +73,10 @@ export default function OrderLoadingOverlay({
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Order Placed Successfully!
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 mb-4">
-              Your order has been confirmed.
-            </p>
+            <p className="text-gray-600 dark:text-gray-300 mb-4">Your order has been confirmed.</p>
             {orderNumber && (
               <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 mb-4">
-                <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                  Order Number
-                </p>
+                <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Order Number</p>
                 <p className="text-lg font-mono font-bold text-green-600 dark:text-green-400">
                   {orderNumber}
                 </p>

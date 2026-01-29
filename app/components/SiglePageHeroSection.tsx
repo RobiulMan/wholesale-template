@@ -1,6 +1,6 @@
-import React from "react";
-import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
+import React from 'react';
+import Image, { StaticImageData } from 'next/image';
+import Link from 'next/link';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,7 +8,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+} from '@/components/ui/breadcrumb';
 
 // Define the type for breadcrumb items
 type BreadcrumbItem = {

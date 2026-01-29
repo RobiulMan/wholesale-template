@@ -1,9 +1,9 @@
-"use client";
-import Image from "next/image";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import darkLogo from "@/public/logo/excellusense black.png";
-import lightLogo from "@/public/logo/excellusense white log.png";
+'use client';
+import Image from 'next/image';
+import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
+import darkLogo from '@/public/logo/excellusense black.png';
+import lightLogo from '@/public/logo/excellusense white log.png';
 
 const Logo = () => {
   const { resolvedTheme } = useTheme();
@@ -16,11 +16,11 @@ const Logo = () => {
   // Create a simple blurred div as placeholder
   const BlurredPlaceholder = () => (
     <div className="w-[150px] h-[50px] relative">
-      <div 
+      <div
         className="absolute inset-0 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"
         style={{
-          filter: "blur(10px)",
-          transform: "scale(0.9)",
+          filter: 'blur(10px)',
+          transform: 'scale(0.9)',
         }}
       />
     </div>
@@ -31,15 +31,15 @@ const Logo = () => {
     return <BlurredPlaceholder />;
   }
 
-  const logoSrc = resolvedTheme === "dark" ? lightLogo : darkLogo;
-  
+  const logoSrc = resolvedTheme === 'dark' ? lightLogo : darkLogo;
+
   return (
     <div className="w-[150px] h-[50px] relative">
       <Image
         src={logoSrc}
         alt="Logo"
         fill
-        style={{ objectFit: "contain" }}
+        style={{ objectFit: 'contain' }}
         priority
         sizes="150px"
         placeholder="blur"

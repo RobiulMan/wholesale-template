@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import ProductCardSkeleton from "./ProductCardSkeleton";
+import ProductCardSkeleton from './ProductCardSkeleton';
 
 interface CartSkeletonListProps {
   count?: number;

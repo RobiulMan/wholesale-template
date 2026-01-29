@@ -1,14 +1,10 @@
-"use client";
-import { Minus, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  validateQuantity,
-  parseQuantity,
-  isSafeQuantity,
-} from "@/lib/helpers/quantityHelpers";
-import { toast } from "sonner";
+'use client';
+import { Minus, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { validateQuantity, parseQuantity, isSafeQuantity } from '@/lib/helpers/quantityHelpers';
+import { toast } from 'sonner';
 
 interface QuantityButtonProps {
   quantity: number;
@@ -26,7 +22,7 @@ const QuantityButton = ({
   const handleIncrement = () => {
     //if quantity is already at max, do nothing
     if (quantity >= maxQuantity) {
-      toast.warning("Maximum quantity reached");
+      toast.warning('Maximum quantity reached');
       return;
     }
     setQuantity((prev) => {
@@ -46,7 +42,7 @@ const QuantityButton = ({
     const inputValue = e.target.value;
 
     // Allow empty input temporarily
-    if (inputValue === "") {
+    if (inputValue === '') {
       setQuantity(0); // Temporary, will be fixed on blur
       return;
     }

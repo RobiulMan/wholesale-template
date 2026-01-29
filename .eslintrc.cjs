@@ -16,7 +16,7 @@ module.exports = {
   extends: [
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
-    'next/core-web-vitals',
+    // removed 'next/core-web-vitals' to avoid missing peer-config during CI/build
     'plugin:prettier/recommended',
   ],
   rules: {

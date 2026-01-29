@@ -1,6 +1,6 @@
-"use client";
-import Image from "next/image";
-import { useState, useEffect } from "react";
+'use client';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
 import {
   Carousel,
   CarouselContent,
@@ -8,9 +8,9 @@ import {
   CarouselNext,
   CarouselPrevious,
   CarouselApi,
-} from "@/components/ui/carousel";
-import type { EmblaCarouselType } from "embla-carousel";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/carousel';
+import type { EmblaCarouselType } from 'embla-carousel';
+import { cn } from '@/lib/utils';
 
 interface GalleryImage {
   url: string;
@@ -24,24 +24,21 @@ interface ProductImageGalleryProps {
   productName: string;
 }
 
-export default function ProductImageGallery({
-  images,
-  productName,
-}: ProductImageGalleryProps) {
+export default function ProductImageGallery({ images, productName }: ProductImageGalleryProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
 
   // Sync the Carousel API with our state
   useEffect(() => {
     if (!api) return;
-    
+
     const onChange = (emblaApi: EmblaCarouselType) => {
       setCurrent(emblaApi.selectedScrollSnap());
     };
 
-    api.on("select", onChange);
+    api.on('select', onChange);
     return () => {
-      api.off("select", onChange);
+      api.off('select', onChange);
     };
   }, [api]);
 
@@ -57,10 +54,16 @@ export default function ProductImageGallery({
   return (
     <div className="w-full">
       {/* Main Carousel */}
-      <Carousel className="w-full mb-4" setApi={setApi}>
+      <Carousel
+        className="w-full mb-4"
+        setApi={setApi}
+      >
         <CarouselContent>
           {images.map((image, index) => (
-            <CarouselItem key={index} className="relative">
+            <CarouselItem
+              key={index}
+              className="relative"
+            >
               <div className="aspect-square bg-white rounded-lg overflow-hidden flex items-center justify-center">
                 <Image
                   src={image.url}
@@ -74,7 +77,7 @@ export default function ProductImageGallery({
             </CarouselItem>
           ))}
         </CarouselContent>
-        
+
         {images.length > 1 && (
           <>
             <CarouselPrevious className="left-2 w-10 h-10 border-none dark:bg-gray-500 cursor-pointer" />
@@ -91,8 +94,8 @@ export default function ProductImageGallery({
               key={index}
               onClick={() => api?.scrollTo(index)}
               className={cn(
-                "w-16 h-16 border-2 rounded-md overflow-hidden flex-shrink-0",
-                current === index ? "border-blue-500" : "border-transparent"
+                'w-16 h-16 border-2 rounded-md overflow-hidden flex-shrink-0',
+                current === index ? 'border-blue-500' : 'border-transparent'
               )}
             >
               <Image

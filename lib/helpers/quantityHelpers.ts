@@ -9,16 +9,12 @@
  * @param max - Maximum allowed quantity (default: unlimited)
  * @returns Validated quantity number
  */
-export const validateQuantity = (
-  value: string | number,
-  min: number = 1,
-  max?: number,
-): number => {
+export const validateQuantity = (value: string | number, min: number = 1, max?: number): number => {
   // Convert to string first
   const strValue = String(value).trim();
 
   // Handle empty string
-  if (strValue === "" || strValue === "0") {
+  if (strValue === '' || strValue === '0') {
     return min;
   }
 
@@ -89,13 +85,13 @@ export const calculateTotal = (price: number, quantity: number): number => {
  */
 export const formatPrice = (
   price: number,
-  currency: string = "USD",
-  locale: string = "en-US",
+  currency: string = 'USD',
+  locale: string = 'en-US'
 ): string => {
   const validPrice = validatePrice(price);
 
   return new Intl.NumberFormat(locale, {
-    style: "currency",
+    style: 'currency',
     currency: currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -108,10 +104,7 @@ export const formatPrice = (
  * @param locale - Locale for formatting (default: 'en-US')
  * @returns Formatted quantity string
  */
-export const formatQuantity = (
-  quantity: number,
-  locale: string = "en-US",
-): string => {
+export const formatQuantity = (quantity: number, locale: string = 'en-US'): string => {
   return new Intl.NumberFormat(locale).format(quantity);
 };
 
@@ -122,7 +115,7 @@ export const formatQuantity = (
  */
 export const parseQuantity = (input: string): number => {
   // Remove any non-digit characters except negative sign
-  const cleaned = input.replace(/[^\d-]/g, "");
+  const cleaned = input.replace(/[^\d-]/g, '');
   const parsed = parseInt(cleaned, 10);
 
   return isNaN(parsed) ? 0 : Math.max(0, parsed);
@@ -134,11 +127,7 @@ export const parseQuantity = (input: string): number => {
  * @returns Boolean indicating if safe
  */
 export const isSafeQuantity = (quantity: number): boolean => {
-  return (
-    Number.isFinite(quantity) &&
-    quantity >= 0 &&
-    quantity <= Number.MAX_SAFE_INTEGER
-  );
+  return Number.isFinite(quantity) && quantity >= 0 && quantity <= Number.MAX_SAFE_INTEGER;
 };
 
 /**
@@ -148,11 +137,7 @@ export const isSafeQuantity = (quantity: number): boolean => {
  * @param discount - Discount percentage (0-100)
  * @returns Object with subtotal, discount, and total
  */
-export const calculateCartItem = (
-  price: number,
-  quantity: number,
-  discount: number = 0,
-) => {
+export const calculateCartItem = (price: number, quantity: number, discount: number = 0) => {
   const validPrice = validatePrice(price);
   const validQuantity = validateQuantity(quantity);
   const validDiscount = Math.max(0, Math.min(100, discount));

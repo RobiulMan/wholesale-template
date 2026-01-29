@@ -1,9 +1,9 @@
-import Image from "next/image";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Product } from "@/types/typeProduct";
-import Link from "next/link";
-import WishlistButton from "./WishlistButton";
+import Image from 'next/image';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Product } from '@/types/typeProduct';
+import Link from 'next/link';
+import WishlistButton from './WishlistButton';
 
 const ProductCard = ({
   product,
@@ -28,16 +28,16 @@ const ProductCard = ({
               {/* Main product image */}
               <div
                 className="relative  h-32 mx-auto"
-                style={{ width: "140px" }}
+                style={{ width: '140px' }}
               >
                 <Image
                   src={
                     product?.product_card_image?.formats?.thumbnail?.url ||
                     product?.image[0]?.formats?.medium?.url ||
-                    "/fallback-image.png"
+                    '/fallback-image.png'
                   }
                   alt={product?.name}
-                  style={{ objectFit: "cover" }}
+                  style={{ objectFit: 'cover' }}
                   className=" dark:filter   "
                   width={220}
                   height={220}
@@ -51,9 +51,7 @@ const ProductCard = ({
       <div className=" bg-emerald-100 p-5 transition-colors duration-300  rounded-3xl group-hover:bg-emerald-200 hover:bg-emerald-200">
         <CardContent className="p-0">
           <Link href={`/products/${product?.slug}`}>
-            <h3 className="text-gray-700 text-md font-bold mb-1">
-              {product.name.slice(0, 30)}...
-            </h3>
+            <h3 className="text-gray-700 text-md font-bold mb-1">{product.name.slice(0, 30)}...</h3>
           </Link>
         </CardContent>
         <CardFooter className="p-0  flex justify-between">
@@ -62,7 +60,10 @@ const ProductCard = ({
              */}
             {product?.subtitle?.slice(0, 20)}...
           </p>
-          <WishlistButton product={product} onRemove={onRemove} />
+          <WishlistButton
+            product={product}
+            onRemove={onRemove}
+          />
         </CardFooter>
       </div>
     </Card>

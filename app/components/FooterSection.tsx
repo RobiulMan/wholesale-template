@@ -1,20 +1,11 @@
-import React from "react";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Github,
-  Twitter,
-  Instagram,
-  Facebook,
-  Linkedin,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
-import Link from "next/link";
-import JsonLd from "@/app/components/JsonLd/JsonLd";
-import Logo from "./Logo";
+import React from 'react';
+import { Mail, Phone, MapPin, Github, Twitter, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
+import Link from 'next/link';
+import JsonLd from '@/app/components/JsonLd/JsonLd';
+import Logo from './Logo';
 const FooterSection = () => {
   const currentYear = new Date().getFullYear();
 
@@ -22,37 +13,37 @@ const FooterSection = () => {
     <>
       <JsonLd
         data={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          inLanguage: "en-US",
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          inLanguage: 'en-US',
           isPartOf: {
-            "@type": "WebSite",
-            name: "Excellusense Wholesale Trading Supplies Ltd.",
-            url: "https://excellusense.com",
+            '@type': 'WebSite',
+            name: 'Excellusense Wholesale Trading Supplies Ltd.',
+            url: 'https://excellusense.com',
           },
           about: {
-            "@type": "Organization",
-            name: "Excellusense Wholesale Trading Supplies Ltd.",
-            url: "https://excellusense.com",
-            logo: "https://excellusense.com/images/excellusense-og-image.jpg",
+            '@type': 'Organization',
+            name: 'Excellusense Wholesale Trading Supplies Ltd.',
+            url: 'https://excellusense.com',
+            logo: 'https://excellusense.com/images/excellusense-og-image.jpg',
             description:
-              "Leading provider of big brand toiletry and household products to wholesalers and retailers",
+              'Leading provider of big brand toiletry and household products to wholesalers and retailers',
           },
           mainEntity: {
-            "@type": "ContactPoint",
-            telephone: "+1 (316) 208-6583",
-            email: "support@excellusense.com",
-            contactType: "customer service",
-            areaServed: ["US", "CA", "UK", "Europe"],
-            availableLanguage: ["English"],
+            '@type': 'ContactPoint',
+            telephone: '+1 (316) 208-6583',
+            email: 'support@excellusense.com',
+            contactType: 'customer service',
+            areaServed: ['US', 'CA', 'UK', 'Europe'],
+            availableLanguage: ['English'],
           },
           address: {
-            "@type": "PostalAddress",
-            streetAddress: "331 Quail Dr N Phoenixville",
-            addressLocality: "Phoenixville",
-            addressRegion: "PA",
-            addressCountry: "US",
-            postalCode: "19460",
+            '@type': 'PostalAddress',
+            streetAddress: '331 Quail Dr N Phoenixville',
+            addressLocality: 'Phoenixville',
+            addressRegion: 'PA',
+            addressCountry: 'US',
+            postalCode: '19460',
           },
         }}
       />
@@ -61,13 +52,12 @@ const FooterSection = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Company Info */}
             <div>
-              
-                <Logo />
-              
+              <Logo />
+
               <p className="mb-4 text-muted-foreground">
-                Excellusense Wholesale Trading Supplies . is a leading provider
-                of mobile and electronic accessories products to wholesalers and
-                retailers in the US, CA, UK and Europe.{" "}
+                Excellusense Wholesale Trading Supplies . is a leading provider of mobile and
+                electronic accessories products to wholesalers and retailers in the US, CA, UK and
+                Europe.{' '}
               </p>
               <div className="flex space-x-4 mt-4">
                 <Link
@@ -190,7 +180,10 @@ const FooterSection = () => {
                 Subscribe to our newsletter for the latest updates.
               </p>
               <div className="flex flex-col space-y-2">
-                <Input type="email" placeholder="Your email address" />
+                <Input
+                  type="email"
+                  placeholder="Your email address"
+                />
                 <Button>Subscribe</Button>
               </div>
             </div>

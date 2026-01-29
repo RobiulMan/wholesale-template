@@ -2,9 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export function GET(req: NextRequest) {
   const domain =
-    process.env.NEXT_PUBLIC_URL ||
-    req.nextUrl.origin ||
-    'https://your-default-domain.com';
+    process.env.NEXT_PUBLIC_URL || req.nextUrl.origin || 'https://your-default-domain.com';
 
   const content = `User-agent: *
 Allow: /

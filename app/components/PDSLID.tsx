@@ -1,10 +1,10 @@
-"use client";
-import { useState, useRef, useEffect } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+'use client';
+import { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
 
 // Define types for our category items
 interface CategoryItem {
@@ -45,10 +45,10 @@ export default function CardCarousel({
     };
 
     calculateDimensions();
-    window.addEventListener("resize", calculateDimensions);
+    window.addEventListener('resize', calculateDimensions);
 
     return () => {
-      window.removeEventListener("resize", calculateDimensions);
+      window.removeEventListener('resize', calculateDimensions);
     };
   }, [itemsToShow]);
 
@@ -88,14 +88,12 @@ export default function CardCarousel({
     if (isDragging && carouselRef.current) {
       // Snap to nearest card
       const newIndex = Math.round(carouselRef.current.scrollLeft / cardWidth);
-      setCurrentIndex(
-        Math.max(0, Math.min(newIndex, items.length - itemsToShow)),
-      );
+      setCurrentIndex(Math.max(0, Math.min(newIndex, items.length - itemsToShow)));
 
       // Smoothly scroll to the correct position
       carouselRef.current.scrollTo({
         left: newIndex * cardWidth,
-        behavior: "smooth",
+        behavior: 'smooth',
       });
     }
   };
@@ -140,14 +138,12 @@ export default function CardCarousel({
     if (isDragging && carouselRef.current) {
       // Snap to nearest card
       const newIndex = Math.round(carouselRef.current.scrollLeft / cardWidth);
-      setCurrentIndex(
-        Math.max(0, Math.min(newIndex, items.length - itemsToShow)),
-      );
+      setCurrentIndex(Math.max(0, Math.min(newIndex, items.length - itemsToShow)));
 
       // Smoothly scroll to the correct position
       carouselRef.current.scrollTo({
         left: newIndex * cardWidth,
-        behavior: "smooth",
+        behavior: 'smooth',
       });
     }
   };
@@ -164,7 +160,7 @@ export default function CardCarousel({
     if (carouselRef.current) {
       carouselRef.current.scrollTo({
         left: currentIndex * cardWidth,
-        behavior: "smooth",
+        behavior: 'smooth',
       });
     }
   }, [currentIndex, cardWidth]);
@@ -184,7 +180,7 @@ export default function CardCarousel({
       {/* Cards container */}
       <div
         ref={carouselRef}
-        className={`overflow-hidden ${isGrabbing ? "cursor-grabbing" : "cursor-grab"}`}
+        className={`overflow-hidden ${isGrabbing ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
         <div
           className="flex transition-transform"

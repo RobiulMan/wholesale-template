@@ -1,5 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
-import type { PayloadAction } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
 
 export interface CartItem {
   id: number | string;
@@ -8,6 +8,9 @@ export interface CartItem {
   quantity: number;
   quantityPrice?: number;
   imageUrl?: string;
+  product_card_image: { url: string };
+  image: { url: string }[];
+  subtitle?: string;
 }
 
 export interface cartState {
@@ -20,8 +23,8 @@ const initialState: cartState = {
 
 // Load cart from localStorage (only on client side)
 const loadCartItemFromStorage = (): CartItem[] => {
-  if (typeof window !== "undefined") {
-    const stored = localStorage.getItem("cart");
+  if (typeof window !== 'undefined') {
+    const stored = localStorage.getItem('cart');
     return stored ? JSON.parse(stored) : [];
   }
   return [];
@@ -29,13 +32,13 @@ const loadCartItemFromStorage = (): CartItem[] => {
 
 // Save cart to localStorage
 const saveCartItemToStorage = (items: CartItem[]) => {
-  if (typeof window !== "undefined") {
-    localStorage.setItem("cart", JSON.stringify(items));
+  if (typeof window !== 'undefined') {
+    localStorage.setItem('cart', JSON.stringify(items));
   }
 };
 
 export const cartSlice = createSlice({
-  name: "cart",
+  name: 'cart',
   initialState,
   reducers: {
     // Initialize cart from localStorage
@@ -44,9 +47,7 @@ export const cartSlice = createSlice({
     },
 
     addToCart: (state, action: PayloadAction<CartItem>) => {
-      const item = state.cartItems.find(
-        (existingItem) => existingItem?.id === action.payload.id,
-      );
+      const item = state.cartItems.find((existingItem) => existingItem?.id === action.payload.id);
 
       if (item) {
         // Update existing item quantity
@@ -65,13 +66,8 @@ export const cartSlice = createSlice({
     },
 
     // Update item quantity
-    updateQuantity: (
-      state,
-      action: PayloadAction<{ id: number | string; quantity: number }>,
-    ) => {
-      const item = state.cartItems.find(
-        (existingItem) => existingItem.id === action.payload.id,
-      );
+    updateQuantity: (state, action: PayloadAction<{ id: number | string; quantity: number }>) => {
+      const item = state.cartItems.find((existingItem) => existingItem.id === action.payload.id);
 
       if (item) {
         item.quantity = action.payload.quantity;
@@ -84,9 +80,7 @@ export const cartSlice = createSlice({
 
     // Remove item from cart
     removeFromCart: (state, action: PayloadAction<number | string>) => {
-      state.cartItems = state.cartItems.filter(
-        (item) => item.id !== action.payload,
-      );
+      state.cartItems = state.cartItems.filter((item) => item.id !== action.payload);
 
       // ✅ Save to localStorage
       saveCartItemToStorage(state.cartItems);
@@ -103,29 +97,22 @@ export const cartSlice = createSlice({
 });
 
 // Action creators
-export const {
-  initializeCart,
-  addToCart,
-  updateQuantity,
-  removeFromCart,
-  clearCart,
-} = cartSlice.actions;
+export const { initializeCart, addToCart, updateQuantity, removeFromCart, clearCart } =
+  cartSlice.actions;
 
 // Selectors
-export const selectCartItems = (state: { cart: cartState }) =>
-  state.cart.cartItems;
+export const selectCartItems = (state: { cart: cartState }) => state.cart.cartItems;
 
 export const selectCartTotal = (state: { cart: cartState }) =>
   state.cart.cartItems.reduce(
     (total, item) => total + (item.quantityPrice || item.price * item.quantity),
-    0,
+    0
   );
 
 export const selectCartCount = (state: { cart: cartState }) =>
   state.cart.cartItems.reduce((count, item) => count + item.quantity, 0);
 
-export const selectCartItemById =
-  (id: number | string) => (state: { cart: cartState }) =>
-    state.cart.cartItems.find((item) => item.id === id);
+export const selectCartItemById = (id: number | string) => (state: { cart: cartState }) =>
+  state.cart.cartItems.find((item) => item.id === id);
 
 export default cartSlice.reducer;

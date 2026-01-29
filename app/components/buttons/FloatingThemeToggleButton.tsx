@@ -1,6 +1,6 @@
-"use client";
-import { useEffect, useState } from "react";
-import ThemeToggleBtn from "../ThemeToggleBtn";
+'use client';
+import { useEffect, useState } from 'react';
+import ThemeToggleBtn from '../ThemeToggleBtn';
 
 export default function FloatingThemeToggle() {
   const [showWiggle, setShowWiggle] = useState(true);
@@ -19,7 +19,7 @@ export default function FloatingThemeToggle() {
         className={`
           shadow-lg rounded-full 
           hover:scale-110 transition-all duration-200
-          ${showWiggle ? "animate-wiggle" : ""}
+          ${showWiggle ? 'animate-wiggle' : ''}
         `}
       >
         <ThemeToggleBtn />

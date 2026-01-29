@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import React from "react";
-import ProductCartCardSkeleton from "./ProductCartCardSkeleton";
+import React from 'react';
+import ProductCartCardSkeleton from './ProductCartCardSkeleton';
 
 interface CartSkeletonListProps {
   count?: number;

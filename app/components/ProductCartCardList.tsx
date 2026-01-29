@@ -1,12 +1,12 @@
-"use client";
-import React from "react";
-import { Button } from "@/components/ui/button";
-import { MinusIcon, PlusIcon, Trash2 } from "lucide-react";
-import { useDispatch } from "react-redux";
-import { updateQuantity, removeFromCart } from "@/store/cartSlice";
-import Image from "next/image";
-import { toast } from "sonner";
-import { CartItem } from "@/types/typeProduct";
+'use client';
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { MinusIcon, PlusIcon, Trash2 } from 'lucide-react';
+import { useDispatch } from 'react-redux';
+import { updateQuantity, removeFromCart } from '@/store/cartSlice';
+import Image from 'next/image';
+import { toast } from 'sonner';
+import { CartItem } from '@/store/cartSlice';
 
 interface ProductCartCardListProps {
   item: CartItem;
@@ -21,17 +21,17 @@ const ProductCartCardList = ({ item }: ProductCartCardListProps) => {
       return item.product_card_image.url;
     }
     if (item?.image && Array.isArray(item.image) && item.image.length > 0) {
-      return item.image[0]?.url || "/fallback-image.png";
+      return item.image[0]?.url || '/fallback-image.png';
     }
     if (item?.imageUrl) {
       return item.imageUrl;
     }
-    return "/fallback-image.png";
+    return '/fallback-image.png';
   };
 
   const handleIncrement = () => {
     if (item.quantity >= 100000) {
-      toast.warning("Maximum quantity reached");
+      toast.warning('Maximum quantity reached');
       return;
     }
     dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }));
@@ -67,13 +67,13 @@ const ProductCartCardList = ({ item }: ProductCartCardListProps) => {
       {/* Product Details */}
       <div className="flex-1 min-w-0">
         <h3 className="text-lg font-medium truncate">
-          {item?.name.slice(0, 30) || "Product Name"}
+          {item?.name.slice(0, 30) || 'Product Name'}
         </h3>
         <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
-          {item?.subtitle ? item.subtitle.slice(0, 30) : "Product variant"}
+          {item?.subtitle ? item.subtitle.slice(0, 30) : 'Product variant'}
         </p>
         <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
-          ${item?.price ? item.price.toFixed(2) : "0.00"}
+          ${item?.price ? item.price.toFixed(2) : '0.00'}
         </p>
       </div>
 
@@ -89,9 +89,7 @@ const ProductCartCardList = ({ item }: ProductCartCardListProps) => {
         </Button>
 
         <div className="h-8 rounded-sm flex items-center gap-2 dark:bg-gray-900">
-          <span className="w-20 text-center  font-medium overflow-hidden">
-            {item?.quantity}
-          </span>
+          <span className="w-20 text-center  font-medium overflow-hidden">{item?.quantity}</span>
         </div>
         <Button
           variant="outline"
@@ -105,9 +103,7 @@ const ProductCartCardList = ({ item }: ProductCartCardListProps) => {
 
       {/* Price */}
       <div className="text-right min-w-[80px]">
-        <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
-          ${itemTotal}
-        </div>
+        <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">${itemTotal}</div>
       </div>
 
       {/* Remove Button */}

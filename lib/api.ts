@@ -1,6 +1,6 @@
-import { Product, ProductCategory } from "@/types/typeProduct";
-import { STRAPI_API_TOKEN, STRAPI_API_URL } from "./urls";
-import { ProductSchema, ValidatedProduct } from "@/types/validation/product";
+import { Product, ProductCategory } from '@/types/typeProduct';
+import { STRAPI_API_TOKEN, STRAPI_API_URL } from './urls';
+import { ProductSchema, ValidatedProduct } from '@/types/validation/product';
 
 export const fetchDataFromStrapi = async (
   url: string,
@@ -9,21 +9,21 @@ export const fetchDataFromStrapi = async (
   options: {
     cache?: RequestCache;
     next?: { tags?: string[]; revalidate?: number };
-  } = {},
+  } = {}
 ): Promise<{ data: ValidatedProduct[]; meta?: any }> => {
   const fetchOption = {
-    method: "GET",
+    method: 'GET',
     headers: {
       Authorization: `Bearer ${STRAPI_API_TOKEN}`,
     },
     next: {
       // Define default tags based on URL pattern
       tags: options.next?.tags || [
-        url.includes("/products")
-          ? "products"
-          : url.includes("/categories")
-            ? "categories"
-            : "content",
+        url.includes('/products')
+          ? 'products'
+          : url.includes('/categories')
+            ? 'categories'
+            : 'content',
       ],
       // Optional time-based revalidation as fallback
       ...(options.next?.revalidate && { revalidate: options.next.revalidate }),
@@ -55,14 +55,12 @@ export const fetchDataFromStrapi = async (
 
     // Check the shape of the response data
     if (!responseData || !responseData.data) {
-      console.error("Unexpected API response format:", responseData);
+      console.error('Unexpected API response format:', responseData);
       return { data: [] };
     }
 
     // Parse the array of products
-    const products = Array.isArray(responseData.data)
-      ? responseData.data
-      : [responseData.data];
+    const products = Array.isArray(responseData.data) ? responseData.data : [responseData.data];
 
     // Return both data and meta
     return {
@@ -70,7 +68,7 @@ export const fetchDataFromStrapi = async (
       meta: responseData.meta,
     };
   } catch (error) {
-    console.error("API or validation error:", error);
+    console.error('API or validation error:', error);
     return { data: [] };
   }
 };
@@ -82,7 +80,7 @@ export const fetchPaginatedProducts = async (
   options: {
     cache?: RequestCache;
     next?: { tags?: string[]; revalidate?: number };
-  } = {},
+  } = {}
 ) => {
   // Build query string with pagination
   let query = `?populate=*&pagination[page]=${pageNumber}&pagination[pageSize]=${pageSize}`;
@@ -94,20 +92,15 @@ export const fetchPaginatedProducts = async (
     }
   }
 
-  return fetchDataFromStrapi(
-    `/api/products${query}`,
-    undefined,
-    false,
-    options,
-  );
+  return fetchDataFromStrapi(`/api/products${query}`, undefined, false, options);
 };
 
 export const fetchCategories = async (
   options: { cache?: RequestCache; next?: { tags?: string[] } } = {},
-  slug: string,
+  slug: string
 ) => {
   const fetchOption = {
-    method: "GET",
+    method: 'GET',
     headers: {
       Authorization: `Bearer ${STRAPI_API_TOKEN}`,
     },
@@ -117,7 +110,7 @@ export const fetchCategories = async (
   const encodedSlug = encodeURIComponent(slug);
 
   // Correct URL to filter products by category slug
-  let apiUrl = `${STRAPI_API_URL}/api/products?filters[categories][slug][$eq]=${encodedSlug}&populate=*`;
+  const apiUrl = `${STRAPI_API_URL}/api/products?filters[categories][slug][$eq]=${encodedSlug}&populate=*`;
 
   try {
     const response = await fetch(apiUrl, fetchOption);
@@ -131,24 +124,24 @@ export const fetchCategories = async (
 
     // Check the shape of the response data
     if (!data || !data.data) {
-      console.error("Unexpected API response format:", data);
+      console.error('Unexpected API response format:', data);
       return [];
     }
 
     // Return the array of categories
     return data.data;
   } catch (error) {
-    console.error("API or validation error:", error);
+    console.error('API or validation error:', error);
     return [];
   }
 };
 
 // 3. Add a utility function to get valid category slugs
 export const getAllCategorySlugs = async (
-  options: { cache?: RequestCache; next?: { tags?: string[] } } = {},
+  options: { cache?: RequestCache; next?: { tags?: string[] } } = {}
 ) => {
   const fetchOption = {
-    method: "GET",
+    method: 'GET',
     headers: {
       Authorization: `Bearer ${STRAPI_API_TOKEN}`,
     },
@@ -156,10 +149,7 @@ export const getAllCategorySlugs = async (
   };
 
   try {
-    const response = await fetch(
-      `${STRAPI_API_URL}/api/categories?populate=*`,
-      fetchOption,
-    );
+    const response = await fetch(`${STRAPI_API_URL}/api/categories?populate=*`, fetchOption);
     const data = await response.json();
 
     if (!response.ok || !data.data) {
@@ -174,9 +164,9 @@ export const getAllCategorySlugs = async (
 
 export const makePaymentRequest = async (endpoint: any, payload: any) => {
   const res = await fetch(`${STRAPI_API_URL}${endpoint}`, {
-    method: "POST",
+    method: 'POST',
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${STRAPI_API_TOKEN}`,
     },
     body: JSON.stringify(payload),

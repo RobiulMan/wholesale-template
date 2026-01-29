@@ -1,5 +1,5 @@
 // app/components/JsonLd.tsx
-"use client";
+'use client';
 
 export default function JsonLd({ data }: { data: any }) {
   return (

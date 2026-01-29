@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Navbar from "@/app/components/Navbar";
-import FooterSection from "@/app/components/FooterSection";
-import ProductCardSkeletonList from "@/app/components/skeleton/ProductCardSkeletonList";
-import HeadLabel from "../HeadLebel";
+import Navbar from '@/app/components/Navbar';
+import FooterSection from '@/app/components/FooterSection';
+import ProductCardSkeletonList from '@/app/components/skeleton/ProductCardSkeletonList';
+import HeadLabel from '../HeadLebel';
 export default function SearchPageSkeleton() {
   return (
     <>

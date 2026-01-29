@@ -1,12 +1,12 @@
-import type { NextApiRequest, NextApiResponse } from 'next';
+import { NextResponse } from 'next/server';
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  res.setHeader('Content-Type', 'text/plain');
-  res.write(`User-agent: *
-Allow: /
-Disallow: /_next/
-Disallow: /api/
+export async function GET() {
+  const body = `User-agent: *\nAllow: /\nDisallow: /_next/\nDisallow: /api/\n\nSitemap: ${process.env.NEXT_PUBLIC_URL || ''}/sitemap.xml`;
 
-Sitemap: ${process.env.NEXT_PUBLIC_URL}/sitemap.xml`);
-  res.end();
+  return new NextResponse(body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/plain',
+    },
+  });
 }
